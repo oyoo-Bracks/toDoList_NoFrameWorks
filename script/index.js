@@ -1,22 +1,26 @@
-//capturing the elements from the DOM
-const input = document.getElementById("inputElement");
-const addButton = document.getElementById("addButton");
-const taskContainer = document.getElementById("myList");
-const logOutButton = document.getElementById("logOutButton");
-const checkTaskToDisplay = document.getElementById("checkTaskToDisplay");
-const checkCurrTaskFromDb = document.getElementById("checkCurrTaskFromDb");
 
-let currentUser; //object that holds the current user data
-let currentUserName; //string that holds the current user name
-let currentUserTasks; //array that holds the current user tasks from the currentUser Object
-let taskToDisplay = []; // Array that holds the tasks to be displayed on the UI, initialized as an empty array
+import { taskItemBuilder, addTask } from "./tasksOperations.js";
+import { loadDb } from "./dbOperations.js";
+
+//capturing the elements from the DOM
+export const input = document.getElementById("inputElement");
+export const addButton = document.getElementById("addButton");
+export const taskContainer = document.getElementById("myList");
+export const logOutButton = document.getElementById("logOutButton");
+export const checkTaskToDisplay = document.getElementById("checkTaskToDisplay");
+export const checkCurrTaskFromDb = document.getElementById("checkCurrTaskFromDb");
+
+export let currentUser; //object that holds the current user data
+export let currentUserName; //string that holds the current user name
+export let currentUserTasks; //array that holds the current user tasks from the currentUser Object
+export let taskToDisplay = currentUserTasks; // Array that holds the tasks to be displayed on the UI, initialized as an empty array
 
 //initializing localDb Array, contains the array from the localStorage
-let localDB = [];
-loadDB();
+export let localDB = loadDb();
 setLoggedInUser();
 logArrays();
 loadTasksToDisplay();
+
 function setLoggedInUser() {
     currentUser = setCurrentUser();
     currentUserName = currentUser.username;
@@ -24,14 +28,7 @@ function setLoggedInUser() {
     taskToDisplay = currentUserTasks;
 }
 
-class Task {
-    constructor(task) {
-        this.task = task;
-        this.date = Temporal.Now.plainDateISO().toString();
-        this.dateTime = Temporal.Now.plainDateTimeISO().toString();
-        this.status = "incomplete";
-    }
-}
+
 
 checkTaskToDisplay.addEventListener("click", function() { 
     console.table("Tasks to display: ", taskToDisplay);
@@ -58,52 +55,21 @@ logOutButton.addEventListener("click", function() {
     window.location.href = "../html/logIn.html";
 });
 
+
+
+addButton.addEventListener("click", function() {
+   addTask();
+})
+
 input.addEventListener("keydown", function(event) {
     if(event.key === "Enter") {
         addTask();
     }
 })
 
-addButton.addEventListener("click", function() {
-   addTask();
-})
 
-function addTask() {
-    const taskText = input.value.trim();
-    const newTask = new Task(taskText);
 
-    if (taskText !== "") {
-        currentUserTasks.push(newTask);
-        taskToDisplay = currentUserTasks;
-        saveToDb();
-        input.value = "";
-        displayTasks();
-    }
-    else {
-        alert("Please enter a task before adding.");
-    }
-}
-
-function taskItemBuilder(task) {
-    const taskItem = document.createElement("li");
-    taskItem.textContent = task.task;
-    const markCompleteButton = document.createElement("button");
-    markCompleteButton.addEventListener("click", function() {
-        markTaskComplete(task);
-    });
-
-    markCompleteButton.textContent = "Mark Complete";
-    taskItem.appendChild(markCompleteButton);
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "Delete";
-    deleteButton.addEventListener("click", function() {
-        deleteTask(task);
-    });
-    taskItem.appendChild(deleteButton);
-    taskContainer.appendChild(taskItem);
-}
-
-function logArrays() {
+export function logArrays() {
     console.table("currentUserTask Array: ",currentUserTasks);
     console.table("taskToDisplay Array: ", taskToDisplay);
 }
@@ -130,13 +96,7 @@ function setCurrentUser() {
     return null;
 }
 
-function displayTasks() {
-    taskContainer.replaceChildren();
-    document.getElementById("no-tasks")?.remove();
-    loadTasksToDisplay();
-}
-
-function loadTasksToDisplay() { 
+export function loadTasksToDisplay() { 
     if (taskToDisplay.length === 0) {
         taskContainer.innerHTML = "<p id='no-tasks'>No tasks available</p>";
         return;
@@ -147,29 +107,14 @@ function loadTasksToDisplay() {
     }
 }
 
-function saveToDb() {
-    localStorage.setItem("users", JSON.stringify(localDB));
+export function displayTasks() {
+    taskContainer.replaceChildren();
+    document.getElementById("no-tasks")?.remove();
+    loadTasksToDisplay();
+    logArrays();
 }
 
-function loadDB() {
-    localDB = JSON.parse(localStorage.getItem("users")) || [];
-    console.table("localDB: ", localDB);
-   
-}
 
-function markTaskComplete(task) {
-    task.status = "complete";
-    saveToDb();
-    displayTasks();
-}
 
-function deleteTask(task) {
-    const index = taskToDisplay.indexOf(task);
-    if (index !== -1) {
-        taskToDisplay.splice(index, 1);
-        saveToDb();
-        displayTasks();
-        logArrays();
-    }
-}
+
 

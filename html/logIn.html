@@ -5,8 +5,8 @@
     <title>Log In</title>
 </head>
 <body>
-
-    <form id="logInForm" action="/NoFrameWorks/html/index.html" method="post">
+    <h1>Log In</h1>
+    <form id="logInForm">
         <label for="username">Username:</label>
         <input type="text" id="username" name="username" required><br><br>
 
@@ -15,8 +15,11 @@
 
         <input type="submit" value="Log In">
         <a href="signUp.html"><button type="button">Sign Up</button></a>
+        <button type="button" id="checkDb">Check Db</button>
     </form>
 
 
+
+    <script type="module" src="../script/logIn.js"></script>
 </body>
 </html>

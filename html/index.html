@@ -6,21 +6,20 @@
     
 </head>
 <body>
-    <h1>Todo List</h1>
+    <div id="mainContainer">
+        <h1>My To-do List</h1>
+        <h2 id="welcomeMsg"></h2>
 
-    <input id="inputElement" type="text" placeholder="Enter Task">
-    <button id="addButton">Add Task</button>
-    <button id="logOutButton">Log Out</button>
-    <button id="checkTaskToDisplay">Check tasksToDisplay</button>
-    <button id="checkCurrTaskFromDb">Check Current user Tasks from Db</button>
+        <input id="inputElement" type="text" placeholder="Enter Task">
+        <button id="addButton">Add Task</button>
+        <button id="logOutButton">Log Out</button>
+        <button id="checkDbItems">Check All DB Items</button>
 
-
-
-    <p>My List:</p>
-
-    <ol id="myList">
-
-    </ol>
+        <p>List:</p>
+        <button id="sortButton">Sort Tasks</button>
+        <button id="filterButton">Filter</button>
+        <ol id="myList"></ol>
+    </div>
 <script type="module" src="../script/index.js"></script>
 </body>
 </html>

@@ -5,15 +5,6 @@ logInForm.addEventListener("submit", function(event){
     loginUser();
 });
 
-document.getElementById("checkDb").addEventListener("click", function() {
-    const users = fetchUsersFromLocalStorage();
-    if (users) {
-        console.log("Users from localStorage: ", users);
-    } else {
-        console.log("No users found in localStorage");
-    }
-});
-
 function fetchUsersFromLocalStorage() {
     const users = localStorage.getItem("users");
     return users;
@@ -47,7 +38,6 @@ function loginUser() {
         }
 
     }
-
     
 }
 // set the current user in localStorage

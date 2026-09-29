@@ -1,5 +1,5 @@
-
-import { taskItemBuilder, addTask } from "./tasksOperations.js";
+import {  addTask } from "./tasksOperations.js";
+import {taskItemBuilder} from "./displayer.js";
 import { loadDb } from "./dbOperations.js";
 
 //capturing the elements from the DOM
@@ -7,8 +7,7 @@ export const input = document.getElementById("inputElement");
 export const addButton = document.getElementById("addButton");
 export const taskContainer = document.getElementById("myList");
 export const logOutButton = document.getElementById("logOutButton");
-export const checkTaskToDisplay = document.getElementById("checkTaskToDisplay");
-export const checkCurrTaskFromDb = document.getElementById("checkCurrTaskFromDb");
+export const checkAllDbItems = document.getElementById("checkDbItems");
 
 export let currentUser; //object that holds the current user data
 export let currentUserName; //string that holds the current user name
@@ -18,7 +17,6 @@ export let taskToDisplay = currentUserTasks; // Array that holds the tasks to be
 //initializing localDb Array, contains the array from the localStorage
 export let localDB = loadDb();
 setLoggedInUser();
-logArrays();
 loadTasksToDisplay();
 
 function setLoggedInUser() {
@@ -28,34 +26,27 @@ function setLoggedInUser() {
     taskToDisplay = currentUserTasks;
 }
 
-
-
-checkTaskToDisplay.addEventListener("click", function() { 
-    console.table("Tasks to display: ", taskToDisplay);
-})
-
-checkCurrTaskFromDb.addEventListener("click", function() {
+checkAllDbItems.addEventListener("click", function() { 
     const users = JSON.parse(localStorage.getItem("users"));
-    console.table("Users from DB: ", users);
+    console.table("All Users from DB: ", users);
+    console.table("All localStorage Items: ", localDB);
+    console.table("Tasks to display: ", taskToDisplay);
+    console.table("currentUserTask Array: ",currentUserTasks);
+    console.table("taskToDisplay Array: ", taskToDisplay);
     for (let user of users) {
         console.table("Current user: ",currentUserName);
         if (user.username === currentUserName) {
-            console.log("Current user tasks from DBs: ", user.tasks);
-            console.dir("Current user: "  + user.username);
+            console.table("Current user: "  + user.username);
+            console.table("Current user tasks from DBs: ", user.tasks);
             return;
         }
-        else {
-            console.dir("check");
-        }
     }
-    console.log("Current user tasks from DB: ", currentUser.tasks);
-});
+    console.table("Current user tasks from DB: ", currentUser.tasks);
+})
 
 logOutButton.addEventListener("click", function() {
     window.location.href = "../html/logIn.html";
 });
-
-
 
 addButton.addEventListener("click", function() {
    addTask();
@@ -67,17 +58,8 @@ input.addEventListener("keydown", function(event) {
     }
 })
 
-
-
-export function logArrays() {
-    console.table("currentUserTask Array: ",currentUserTasks);
-    console.table("taskToDisplay Array: ", taskToDisplay);
-}
-
-
 function getCurrentUser() {
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-    console.dir(currentUser.username);
     const currentUserName = currentUser.username;
     return currentUserName;
 }
@@ -85,10 +67,8 @@ function getCurrentUser() {
 function setCurrentUser() {
     const users = localDB;
     const currentUserName = getCurrentUser();
-    console.dir("current user name: " + currentUserName);
     for (let user of users) {
         if (user.username === currentUserName) {
-            console.log("User found in the database: ", user);
             return user;
         }
     }

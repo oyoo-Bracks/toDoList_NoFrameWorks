@@ -6,21 +6,25 @@
 
     <script type="module" src="../script/index.js"></script>
     <script type="module" src="../script/filter_sort.js"></script>
+    <link rel="stylesheet" href="../styleSheet/index.css">
     
 </head>
 <body>
     <div id="mainContainer">
         <h1>My To-do List</h1>
         <h2 id="welcomeMsg"></h2>
-
-        <input id="inputElement" type="text" placeholder="Enter Task">
-        <button id="addButton">Add Task</button>
-        <button id="logOutButton">Log Out</button>
-        <button id="checkDbItems">Check All DB Items</button>
+        <div class="input-container">
+            <input id="inputElement" type="text" placeholder="Enter Task">
+            <div class="input-button-container">
+                <button id="addButton">Add Task</button>
+                <button id="logOutButton">Log Out</button>
+                <button id="checkDbItems">Check All DB Items</button>
+            </div>
+        </div>
 
         <p>List:</p>
         <button id="sortButton">Newest to Oldest</button>
-        <button id="filterButton">Filter/Complete Tasks</button>
+        <button id="filterButton">Filter/All Tasks</button>
         <ol id="myList"></ol>
     </div>
 

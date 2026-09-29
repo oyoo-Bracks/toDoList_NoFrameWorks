@@ -31,11 +31,7 @@ function filterTasks() {
 }
 
 function sortTasks() {
-    taskState.sortDirection = taskState.sortDirection === "oldest"
-        ? "newest"
-        : "oldest";
-    sortButton.textContent = taskState.sortDirection === "oldest"
-        ? "Newest to Oldest"
-        : "Oldest to Newest";
+    taskState.sortDirection = taskState.sortDirection === "oldest" ? "newest" : "oldest";
+    sortButton.textContent = taskState.sortDirection === "oldest" ? "Newest to Oldest" : "Oldest to Newest";
     displayTasks();
 }

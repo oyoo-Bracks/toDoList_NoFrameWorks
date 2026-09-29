@@ -1,4 +1,10 @@
 export const taskState = {
-    taskToDisplay: [],
-    currentUserTasks: []
-}
+    tasksToDisplay: [],
+    currentUserTasks: [],
+    filter: "all",
+    sortDirection: "oldest"
+};
+
+
+
+

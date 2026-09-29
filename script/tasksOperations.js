@@ -1,6 +1,7 @@
-import {currentUserTasks, taskToDisplay, taskContainer, input,} from "./index.js";
+import {taskContainer, input,} from "./index.js";
 import {displayTasks} from "./displayer.js";
 import {saveToDb} from "./dbOperations.js";
+import {taskState} from "./taskState.js";
 class Task {
     constructor(task) {
         this.task = task;
@@ -14,7 +15,7 @@ export function addTask() {
     const newTask = new Task(taskText);
 
     if (taskText !== "") {
-        currentUserTasks.push(newTask);
+        taskState.currentUserTasks.push(newTask);
         saveToDb();
         input.value = "";
         displayTasks();
@@ -36,9 +37,9 @@ export function markTaskComplete(task) {
 }
 
 export function deleteTask(task) {
-    const index = taskToDisplay.indexOf(task);
+    const index = taskState.currentUserTasks.indexOf(task);
     if (index !== -1) {
-        taskToDisplay.splice(index, 1);
+        taskState.currentUserTasks.splice(index, 1);
         saveToDb();
         displayTasks();
     }
@@ -56,36 +57,26 @@ export function editTask(task) {
     savebutton.textContent = "Save";
     savebutton.className = "save-button";
 
-    savebutton.addEventListener("click", function() {
+    function saveEdit() {
         const newTaskText = inputField.value.trim();
-        if (newTaskText !== null && newTaskText.trim() !== "") {
+        if (newTaskText !== "") {
             task.task = newTaskText.trim();
-            task.dateTime = Temporal.Now.plainDateTimeISO();
+            task.dateTime = Temporal.Now.plainDateTimeISO().toString();
             saveToDb(); 
             displayTasks();
         }
         else {
             inputField.value = task.task;
-            saveToDb();
             displayTasks();
         }
-    });
+    }
+
+    savebutton.addEventListener("click", saveEdit);
 
     inputField.addEventListener("keydown", function(event) {
         if (event.key === "Enter") {
             event.preventDefault();
-            const newTaskText = inputField.value.trim();
-            if (newTaskText !== null && newTaskText.trim() !== "") {
-            task.task = newTaskText.trim();
-            task.dateTime = Temporal.Now.plainDateTimeISO();
-            saveToDb(); 
-            displayTasks();
-        }
-        else {
-            inputField.value = task.task;
-            saveToDb();
-            displayTasks();
-        }
+            saveEdit();
         }
     });
 

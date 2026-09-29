@@ -1,5 +1,6 @@
-import {taskContainer, currentUserTasks , taskToDisplay,} from "./index.js";
+import {taskContainer} from "./index.js";
 import {editTask, deleteTask, markTaskComplete} from "./tasksOperations.js";
+import {taskState} from "./taskState.js";
 
 function createElement(tag, className, textContent) {
     const element = document.createElement(tag);
@@ -56,14 +57,15 @@ export function taskItemBuilder(task) {
     taskContainer.appendChild(taskItem);
 }
 
-export function displayTasks(tasksArray) {
+export function displayTasks(tasksArray = taskState.tasksToDisplay)  {
+    taskState.tasksToDisplay = tasksArray;
     taskContainer.replaceChildren();
     document.getElementById("no-tasks")?.remove();
     loadTasksToDisplay(tasksArray);
     
 }
 
-export function loadTasksToDisplay(tasksArray = taskToDisplay) { 
+export function loadTasksToDisplay(tasksArray = taskState.tasksToDisplay) {
     if (tasksArray.length === 0) {
         taskContainer.innerHTML = "<p id='no-tasks'>No tasks available</p>";
         return;

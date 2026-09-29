@@ -1,12 +1,8 @@
-import {currentUserTasks, taskContainer, input} from "./index.js";
 import {displayTasks} from "./displayer.js";
+import {taskState} from "./taskState.js";
 
 const filterButton = document.getElementById("filterButton");
 const sortButton = document.getElementById("sortButton");
-let taskToDisplay = currentUserTasks;
-
-let filter = "all";
-let sorted = true; // true means sorted from newset to oldest, false means sorted from oldest to newest
 
 filterButton.addEventListener("click", function() {
     filterTasks();
@@ -18,62 +14,28 @@ sortButton.addEventListener("click", function() {
 
 
 function filterTasks() {
-    const completedTasks = currentUserTasks.filter(task => task.status === "complete");
-    const incompleteTasks = currentUserTasks.filter(task => task.status === "incomplete");
-
-    if (filter === "all") {
-        taskToDisplay = completedTasks;
+    if (taskState.filter === "all") {
+        taskState.filter = "complete";
         filterButton.textContent = "Filter/ incomplete Tasks";
-        filter = "completed";
-        console.table("taskToDisplay Array: ", taskToDisplay);
-        displayTasks(taskToDisplay);
-        
     }
-    else if (filter === "completed") {
-        taskToDisplay = incompleteTasks;
+    else if (taskState.filter === "complete") {
+        taskState.filter = "incomplete";
         filterButton.textContent = "Filter/ All Tasks";
-        filter = "incomplete";
-        console.table("taskToDisplay Array: ", taskToDisplay);
-
-        displayTasks(taskToDisplay);
     }
     else {
-        taskToDisplay = currentUserTasks;
+        taskState.filter = "all";
         filterButton.textContent = "Filter/ Complete Tasks";
-        filter = "all";
-        console.table("taskToDisplay Array: ", taskToDisplay);
-
-        displayTasks(taskToDisplay);
-
     }
 
+    displayTasks();
 }
 
 function sortTasks() {
-
-    if (!sorted) {
-        console.log("Sorting)");
-        const unsortedArray = [...taskToDisplay].toSorted((a, b) => {
-            const dateA = new Date(a.dateTime);
-            const dateB = new Date(b.dateTime);
-            console.log("oldest to newest");
-            return dateA - dateB;
-        });
-        sortButton.textContent = "Newest to Oldest";
-        sorted = true;
-        displayTasks(unsortedArray);
-       
-    }
-    else {
-        console.log("Unsorting");
-        const sortedArray = [...taskToDisplay].toSorted((a, b) => {
-            const dateA = new Date(a.dateTime);
-            const dateB = new Date(b.dateTime);
-            console.log("newest to oldest");
-            return dateB - dateA;
-        });
-        sortButton.textContent = "Oldest to Newest";
-        sorted = false;
-        displayTasks(sortedArray);
-    }
+    taskState.sortDirection = taskState.sortDirection === "oldest"
+        ? "newest"
+        : "oldest";
+    sortButton.textContent = taskState.sortDirection === "oldest"
+        ? "Newest to Oldest"
+        : "Oldest to Newest";
+    displayTasks();
 }

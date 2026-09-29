@@ -1,5 +1,4 @@
-import { localDB,currentUserTasks } from "./index.js";
-import { taskState } from "./taskState.js";
+import { localDB } from "./index.js";
 
 export function saveToDb() {
     localStorage.setItem("users", JSON.stringify(localDB));

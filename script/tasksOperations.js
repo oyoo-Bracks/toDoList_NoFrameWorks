@@ -40,7 +40,6 @@ export function taskItemBuilder(task) {
     const markCompleteButton = document.createElement("button");
     markCompleteButton.className = "mark-complete-button";
     markCompleteButton.textContent = "Mark Complete";
-    taskItem.appendChild(markCompleteButton);
     //add event Listener to the markCompleteButton to mark the task as complete or incomplete
     markCompleteButton.addEventListener("click", function() {
         markTaskComplete(task);
@@ -50,7 +49,6 @@ export function taskItemBuilder(task) {
     const editButton = document.createElement("button");
     editButton.className = "edit-button";
     editButton.textContent = "Edit";
-    taskItem.appendChild(editButton);
     //add event Listener to the editButton to edit the task
     editButton.addEventListener("click", function() {
         editTask(task);
@@ -60,12 +58,12 @@ export function taskItemBuilder(task) {
     const deleteButton = document.createElement("button");
     deleteButton.className = "delete-button";
     deleteButton.textContent = "Delete";
-    taskItem.appendChild(deleteButton);
     //add event Listener to the deleteButton to delete the task
     deleteButton.addEventListener("click", function() {
         deleteTask(task);
     });
 
+    taskItem.append(markCompleteButton, editButton, deleteButton);
     taskContainer.appendChild(taskItem);
 }
 
@@ -143,6 +141,5 @@ function editTask(task) {
     });
 
     taskContainer.replaceChildren(inputField, savebutton);
-    taskContainer.appendChild(inputField, savebutton);
     inputField.focus();
 }

@@ -1,5 +1,6 @@
-import {editTask, deleteTask, markTaskComplete} from "./tasksOperations.js";
 import {taskContainer} from "./index.js";
+import {editTask, deleteTask, markTaskComplete} from "./tasksOperations.js";
+import {taskState} from "./taskState.js";
 
 function createElement(tag, className, textContent) {
     const element = document.createElement(tag);
@@ -19,12 +20,16 @@ export function taskItemBuilder(task) {
 
     if (task.status === "complete") {
         taskItem.style.color = "green";
+        taskItem.style.textDecoration = "line-through";
+        taskItem.className = "completed-task";
     }
     else {
         taskItem.style.color = "black";
+        taskItem.style.textDecoration = "none";
+        taskItem.className = "incomplete-task";
     }
     const date = formatDateTime(task.dateTime);
-    taskItem.textContent = `${task.task} - ${task.date} - ${date}`;
+    taskItem.textContent = `${task.task} - ${date}`;
 
     //create and append markCompleteButton 
 
@@ -50,4 +55,23 @@ export function taskItemBuilder(task) {
 
     taskItem.append(markCompleteButton, editButton, deleteButton);
     taskContainer.appendChild(taskItem);
+}
+
+export function displayTasks(tasksArray = taskState.tasksToDisplay)  {
+    taskState.tasksToDisplay = tasksArray;
+    taskContainer.replaceChildren();
+    document.getElementById("no-tasks")?.remove();
+    loadTasksToDisplay(tasksArray);
+    
+}
+
+export function loadTasksToDisplay(tasksArray = taskState.tasksToDisplay) {
+    if (tasksArray.length === 0) {
+        taskContainer.innerHTML = "<p id='no-tasks'>No tasks available</p>";
+        return;
+    }
+    
+    for (let i = 0; i < tasksArray.length; i++) {
+       taskItemBuilder(tasksArray[i]);
+    }
 }

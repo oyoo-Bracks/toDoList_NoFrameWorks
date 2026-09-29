@@ -16,15 +16,15 @@ sortButton.addEventListener("click", function() {
 function filterTasks() {
     if (taskState.filter === "all") {
         taskState.filter = "complete";
-        filterButton.textContent = "Filter/ incomplete Tasks";
+        filterButton.textContent = "Filter/ Completed Tasks";
     }
     else if (taskState.filter === "complete") {
         taskState.filter = "incomplete";
-        filterButton.textContent = "Filter/ All Tasks";
+        filterButton.textContent = "Filter/ Incomplete Tasks";
     }
     else {
         taskState.filter = "all";
-        filterButton.textContent = "Filter/ Complete Tasks";
+        filterButton.textContent = "Filter/ All Tasks";
     }
 
     displayTasks();

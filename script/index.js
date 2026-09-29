@@ -18,7 +18,7 @@ export let currentUserTasks; //array that holds the current user tasks from the 
 export let localDB = loadDb();
 setLoggedInUser();
 checkDbItems();
-loadTasksToDisplay(taskState.tasksToDisplay);
+loadTasksToDisplay();
 
 
 

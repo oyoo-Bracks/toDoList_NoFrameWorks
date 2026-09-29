@@ -1,9 +1,9 @@
-import {displayTasks,currentUserTasks, taskToDisplay, taskContainer, input,} from "./index.js";
+import {currentUserTasks, taskToDisplay, taskContainer, input,} from "./index.js";
+import {displayTasks} from "./displayer.js";
 import {saveToDb} from "./dbOperations.js";
 class Task {
     constructor(task) {
         this.task = task;
-        this.date = Temporal.Now.plainDateISO();
         this.dateTime = Temporal.Now.plainDateTimeISO().toString();
         this.status = "incomplete";
     }

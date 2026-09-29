@@ -1,5 +1,5 @@
 import {  addTask } from "./tasksOperations.js";
-import {taskItemBuilder} from "./displayer.js";
+import {loadTasksToDisplay} from "./displayer.js";    
 import { loadDb } from "./dbOperations.js";
 
 //capturing the elements from the DOM
@@ -76,23 +76,9 @@ function setCurrentUser() {
     return null;
 }
 
-export function loadTasksToDisplay() { 
-    if (taskToDisplay.length === 0) {
-        taskContainer.innerHTML = "<p id='no-tasks'>No tasks available</p>";
-        return;
-    }
 
-    for (let i = 0; i < taskToDisplay.length; i++) {
-       taskItemBuilder(taskToDisplay[i]);
-    }
-}
 
-export function displayTasks() {
-    taskContainer.replaceChildren();
-    document.getElementById("no-tasks")?.remove();
-    loadTasksToDisplay();
-    logArrays();
-}
+
 
 
 

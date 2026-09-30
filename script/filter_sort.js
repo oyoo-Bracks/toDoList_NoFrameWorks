@@ -1,37 +1,26 @@
 import {displayTasks} from "./displayer.js";
 import {taskState} from "./taskState.js";
 
-const filterButton = document.getElementById("filterButton");
-const sortButton = document.getElementById("sortButton");
+const sortSelect = document.getElementById("sortSelect");
+const filterSelect = document.getElementById("filterSelect");
 
-filterButton.addEventListener("click", function() {
+filterSelect.addEventListener("change", function() {
     filterTasks();
 });
 
-sortButton.addEventListener("click", function() {
+
+sortSelect.addEventListener("change", function() {
     sortTasks();
 });
 
 
 function filterTasks() {
-    if (taskState.filter === "all") {
-        taskState.filter = "complete";
-        filterButton.textContent = "Filter/ Completed Tasks";
-    }
-    else if (taskState.filter === "complete") {
-        taskState.filter = "incomplete";
-        filterButton.textContent = "Filter/ Incomplete Tasks";
-    }
-    else {
-        taskState.filter = "all";
-        filterButton.textContent = "Filter/ All Tasks";
-    }
-
+    taskState.filter = filterSelect.value;
     displayTasks();
 }
 
 function sortTasks() {
     taskState.sortDirection = taskState.sortDirection === "oldest" ? "newest" : "oldest";
-    sortButton.textContent = taskState.sortDirection === "oldest" ? "Newest to Oldest" : "Oldest to Newest";
+    sortSelect.value = taskState.sortDirection;
     displayTasks();
 }

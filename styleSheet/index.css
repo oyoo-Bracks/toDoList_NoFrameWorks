@@ -1,26 +1,158 @@
-#minContainer {
+#mainContainer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    height: 100vh;
     font-family: Arial, sans-serif;
     background-color: #f0f0f0;
+    height: auto;
+    width: 80vh;
+    margin: 20px auto 0 auto;
+    padding: 20px;
+    border-radius: 5px;
+    gap: 10px;
+}
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #a9a5b1;
 }
 
-
+* {
+    box-sizing: border-box;
+    /* outline: 1px solid tomato; */
+    
+}
+.input-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 0;
+    width: 100%;
+}
 
 .input-button-container {
-    display: inline-block;
-    gap: 10px;
-    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+
 }
 
-li {
-    display: flex;
-    justify-content: space-between;
+.pList {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    width: 100%;
+    justify-items: center;
+    text-align: start;
+    color: #4d4e5e;
+    font-family: Arial, sans-serif;
+    font-style: italic;
 }
-li div.task-buttons {
+
+div.task-buttons {
     display: flex;
     gap: 10px;
+    height: auto;
+}
+
+.task-item-container {
+    height: auto;
+    width: 100%;
+}
+
+#myList {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    max-height: 50vh;
+    overflow-y: auto;
+    width: 100%;
+    justify-items: center;
+    align-items: start;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #777 #e0e0e0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+li.incomplete-task,li.completed-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: auto;
+    padding: 5px;
+    width: 100%;
+    gap: 10px;
+}
+
+.task-textParagraph {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    width: 100%;
+    justify-items: center;
+    
+}
+
+.task-text {
+    display: flex;
+    justify-items: center;
+    height: auto;
+    justify-content: center;
+    gap: 30px;
+
+}
+
+h1 {
+    text-align: center;
+    margin: 0;
+    padding: 5px;
+}
+
+p#no-tasks {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+    margin-top: 20px;
+}
+
+.appTitle {
+    text-align: start;
+    margin: 0 0 10px 0;
+    padding: 5px;
+    color: #1c1d53;
+    
+}
+
+#welcomeMsg {
+    font-style: italic;
+    color: #888;
+    margin: 0;
+    display: inline-block;
+    width: 100%;
+   
+}
+
+.sort-filter-container {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    justify-content: start;
+    margin: 0 0 10px 0;
+}
+
+.edit-task-input {
+    width: 100%;
+    padding: 5px;
+    font-size: 12px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
 }

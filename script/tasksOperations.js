@@ -11,7 +11,7 @@ class Task {
 }
 
 export function addTask() {
-    const taskText = input.value.trim();
+    const taskText = capitalized(input.value.trim());
     const newTask = new Task(taskText);
 
     if (taskText !== "") {
@@ -84,3 +84,6 @@ export function editTask(task) {
     inputField.focus();
 }
 
+function capitalized(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}

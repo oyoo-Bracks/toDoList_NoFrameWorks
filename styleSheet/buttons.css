@@ -1,0 +1,95 @@
+button.delete-button {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
+
+}
+
+button.edit-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
+    width: 100%;
+}
+button.mark-complete-button {
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
+    width: 100%;
+}
+
+button.mark-incomplete-button {
+    background-color: #f0ad4e;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
+    width: 100%;
+}
+
+button#addButton {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
+    width: auto;
+}
+
+button#logOutButton {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
+    width: auto;
+}
+
+input#inputElement {
+    padding: 5px;
+    font-size: 14px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+    width: 100%;
+}
+
+
+
+select#filterSelect, select#sortSelect {
+    padding: 2px 5px;
+    font-size: 12px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+    width: auto;
+    min-width: 0;
+}

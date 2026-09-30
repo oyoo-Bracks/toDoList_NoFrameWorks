@@ -2,7 +2,7 @@ export const taskState = {
     tasksToDisplay: [],
     currentUserTasks: [],
     filter: "all",
-    sortDirection: "oldest"
+    sortDirection: "newest"
 };
 
 export function getVisibleTasks() {

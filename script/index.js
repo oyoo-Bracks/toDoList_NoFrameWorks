@@ -1,5 +1,5 @@
 import {  addTask } from "./tasksOperations.js";
-import {loadTasksToDisplay} from "./displayer.js";    
+import {loadTasksToDisplay, displayerUser} from "./displayer.js";    
 import { loadDb } from "./dbOperations.js";
 import {taskState} from "./taskState.js";
 
@@ -13,32 +13,39 @@ export const checkAllDbItems = document.getElementById("checkDbItems");
 export let currentUser; //object that holds the current user data
 export let currentUserName; //string that holds the current user name
 export let currentUserTasks; //array that holds the current user tasks from the currentUser Object
+export let localDB; //array that holds all the users from the localStorage  
+export let currentUserDisplayName;
+const storedCurrentUser = localStorage.getItem("currentUser");
+if (!storedCurrentUser) {
+    window.location.replace("../html/logIn.html");
+} else {
+    initializeApp();
+}
 
-//initializing localDb Array, contains the array from the localStorage
-export let localDB = loadDb();
-setLoggedInUser();
-checkDbItems();
-loadTasksToDisplay();
+function initializeApp() {
+    console.log("Initializing the app...");
+    localDB = loadDb();
+    setLoggedInUser();
+    loadTasksToDisplay();
+    displayerUser();
+    
+    console.table("App Initialized. Current User: ", currentUserName);
 
+    logOutButton.addEventListener("click", function() {
+        localStorage.removeItem("currentUser");
+        window.location.replace("../html/logIn.html");
+    });
 
+    addButton.addEventListener("click", function() {
+       addTask();
+    })
 
-checkAllDbItems.addEventListener("click", function() { 
-    checkDbItems();
-})
-
-logOutButton.addEventListener("click", function() {
-    window.location.href = "../html/logIn.html";
-});
-
-addButton.addEventListener("click", function() {
-   addTask();
-})
-
-input.addEventListener("keydown", function(event) {
-    if(event.key === "Enter") {
-        addTask();
-    }
-})
+    input.addEventListener("keydown", function(event) {
+        if(event.key === "Enter") {
+            addTask();
+        }
+    })
+}
 
 function getCurrentUserName() {
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
@@ -61,26 +68,9 @@ function setCurrentUser() {
 function setLoggedInUser() {
     currentUser = setCurrentUser();
     currentUserName = currentUser.username;
+    currentUserDisplayName = currentUser.displayName;
     taskState.currentUserTasks = currentUser.tasks;
     taskState.tasksToDisplay = currentUser.tasks;
 }
 
 
-function checkDbItems() {
-    const users = JSON.parse(localStorage.getItem("users"));
-    console.table("All Users from DB: ", users);
-    console.table("All localStorage Items: ", localDB);
-    console.table("taskState.currentUserTasks: ", taskState.currentUserTasks);
-    console.table("taskState.tasksToDisplay: ", taskState.tasksToDisplay);
-    console.table("taskToDisplay Array: ", taskState.tasksToDisplay);
-    for (let user of users) {
-        console.table("Current user: ",currentUserName);
-        if (user.username === currentUserName) {
-            console.table("Current user: "  + user.username);
-            console.table("Current user tasks from DBs: ", user.tasks);
-            return;
-        }
-    }
-    console.table("Current user tasks from DB: ", taskState.currentUserTasks);
-
-}

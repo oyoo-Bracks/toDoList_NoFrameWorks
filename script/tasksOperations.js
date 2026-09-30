@@ -48,6 +48,8 @@ export function deleteTask(task) {
 export function editTask(task) {
 
     //create an input field temporarily to edit the task
+    const divEdit = document.createElement("div");
+    divEdit.className = "edit-task-div";
     const inputField = document.createElement("input");
     inputField.type = "text";
     inputField.placeholder = task.task;
@@ -56,6 +58,8 @@ export function editTask(task) {
     const savebutton = document.createElement("button");
     savebutton.textContent = "Save";
     savebutton.className = "save-button";
+
+    divEdit.append(inputField, savebutton);
 
     function saveEdit() {
         const newTaskText = inputField.value.trim();
@@ -80,7 +84,7 @@ export function editTask(task) {
         }
     });
 
-    taskContainer.replaceChildren(inputField, savebutton);
+    taskContainer.replaceChildren(divEdit);
     inputField.focus();
 }
 

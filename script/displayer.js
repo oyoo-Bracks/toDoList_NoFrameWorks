@@ -36,8 +36,9 @@ export function taskItemBuilder(task) {
     const taskText = `${task.task}`;
 
     const pTagTask = createElement("p", "task-textParagraph",taskText);
-    const taskDiv = createElement("div", "task-text", pTagTask);
-    taskDiv.appendChild(pTagDate);
+    const taskContent = createElement("div", "task-content");
+    taskContent.append(pTagTask, pTagDate);
+    const taskDiv = createElement("div", "task-text", taskContent);
 
     // create a checkbox to mark the task as complete or incomplete
     const checkBox = document.createElement("input");
@@ -69,13 +70,9 @@ export function taskItemBuilder(task) {
     });
 
     if (task.status === "complete") {
-        pTagTask.style.color = "green";
-        pTagTask.style.textDecoration = "line-through";
         taskDiv.className = "task-text completed-task";
     }
     else {
-        pTagTask.style.color = "black";
-        pTagTask.style.textDecoration = "none";
         taskDiv.className = "task-text incomplete-task";
     }
 

@@ -1,0 +1,108 @@
+:root {
+    --page-bg: #8f909f;
+    --surface: #ebe9e5;
+    --surface-soft: #f4f1ec;
+    --text: #293241;
+    --muted: #68717d;
+    --border: #c4c6c8;
+    --sage: #718b78;
+    --slate-blue: #718da5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 1.25rem;
+    display: grid;
+    place-items: center;
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.auth-card {
+    width: min(100%, 28rem);
+    padding: 2rem;
+    background-color: var(--surface);
+    border: 1px solid rgb(41 50 65 / 12%);
+    border-radius: 0.75rem;
+    box-shadow: 0 1rem 2rem rgb(41 50 65 / 16%);
+}
+
+.auth-card h1 {
+    margin: 0 0 1.5rem;
+    color: var(--text);
+    font-size: 2rem;
+    text-align: center;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.auth-card label {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.auth-card input[type="text"],
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.7rem;
+    color: var(--text);
+    background-color: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    font: inherit;
+}
+
+.auth-card input:focus-visible {
+    outline: 2px solid var(--slate-blue);
+    outline-offset: 2px;
+    border-color: var(--slate-blue);
+}
+
+.auth-card input[type="submit"],
+.auth-card button {
+    min-height: 2.5rem;
+    margin-top: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    color: white;
+    background-color: var(--sage);
+    border: 0;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.auth-card input[type="submit"]:hover,
+.auth-card button:hover {
+    background-color: #617c68;
+}
+
+.auth-card a {
+    margin-top: 0.35rem;
+    color: var(--slate-blue);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.auth-card a:hover {
+    color: var(--text);
+}
+
+@media (max-width: 30rem) {
+    .auth-card {
+        padding: 1.25rem;
+    }
+}

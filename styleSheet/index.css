@@ -17,7 +17,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-family: Arial, sans-serif;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
     background-color: var(--surface);
     height: auto;
     width: min(700px, calc(100% - 20px));
@@ -36,7 +36,12 @@ body {
 * {
     box-sizing: border-box;
     /*outline: 1px solid tomato; */
-    
+}
+
+button,
+input,
+select {
+    font: inherit;
 }
 .input-container {
     display: flex;
@@ -67,7 +72,7 @@ body {
     justify-items: center;
     text-align: start;
     color: var(--muted);
-    font-family: Arial, sans-serif;
+    font-family: inherit;
     font-style: italic;
 }
 
@@ -126,6 +131,15 @@ div.task-buttons {
     min-width: 0;
     gap: 10px;
 
+}
+
+.task-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 10px;
 }
 
 h1 {
@@ -224,5 +238,15 @@ p#no-tasks {
     .sort-filter-container select {
         flex: 1 1 auto;
         min-width: 0;
+    }
+
+    .task-content {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .task-date {
+        width: auto;
+        text-align: left;
     }
 }

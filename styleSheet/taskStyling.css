@@ -1,0 +1,14 @@
+.task-date {
+    margin: 0;
+    width: auto;
+    color: black;
+    font-size: 0.75rem;
+}
+
+.completed-task .task-date {
+    color: var(--sage);
+}
+
+.incomplete-task .task-date {
+    color: var(--text);
+}

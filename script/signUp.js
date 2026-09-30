@@ -1,6 +1,13 @@
 const signUpForm = document.getElementById("signUpForm");
-const users = JSON.parse(localStorage.getItem("users")) || [];
+let users;
 const backToLoginButton = signUpForm.querySelector("#backToLoginButton");
+
+try {
+    users = JSON.parse(localStorage.getItem("users")) || [];
+}
+catch {
+    users = [];
+}
 
 class User {
     constructor(displayName, username, email, password) {
@@ -19,8 +26,9 @@ class User {
 
 signUpForm.addEventListener("submit", function(event){
     event.preventDefault();
-    saveUser();
-    window.location.href = "../html/index.html";
+    if (saveUser()) {
+        window.location.href = "../html/index.html";
+    }
     
 });
 
@@ -37,7 +45,19 @@ function saveUser() {
     
     if (password !== confirmPassword) {
         alert("Passwords do not match!");
-        return;
+        return false;
+    }
+
+    const usernameExists = users.some(user =>
+        user.username?.toLowerCase() === username.toLowerCase()
+    );
+    const emailExists = users.some(user =>
+        user.email?.toLowerCase() === email.toLowerCase()
+    );
+
+    if (usernameExists || emailExists) {
+        alert("That username or email is already registered.");
+        return false;
     }
 
     const userData = new User(displayName, username, email, password);
@@ -48,5 +68,6 @@ function saveUser() {
     localStorage.setItem("currentUser", JSON.stringify({ username: username, password: password }));
 
     alert("User registered successfully!");
+    return true;
 }
 

@@ -20,7 +20,6 @@ function filterTasks() {
 }
 
 function sortTasks() {
-    taskState.sortDirection = taskState.sortDirection === "oldest" ? "newest" : "oldest";
-    sortSelect.value = taskState.sortDirection;
+    taskState.sortDirection = sortSelect.value;
     displayTasks();
 }

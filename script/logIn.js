@@ -6,8 +6,12 @@ logInForm.addEventListener("submit", function(event){
 });
 
 function fetchUsersFromLocalStorage() {
-    const users = localStorage.getItem("users");
-    return users;
+    try {
+        return JSON.parse(localStorage.getItem("users")) || [];
+    }
+    catch {
+        return [];
+    }
 }
 
 function loginUser() {
@@ -16,29 +20,19 @@ function loginUser() {
     const password = logInForm.password.value.trim();
 
     // Get users from localStorage
-    const users = JSON.parse(fetchUsersFromLocalStorage());
-
-    //logging for debugging purposes
-    console.log("Provided Username: ", username);
-    console.log("Provided Password: ", password);
-    console.log("Users from localStorage: ", users);
-    console.dir(users instanceof Array);
+    const users = fetchUsersFromLocalStorage();
 
     // check if provided username and password match any user in the users array
     for (let user of users) {
-        console.dir(user);
         if (user.username === username && user.password === password) {
             //success login 
             saveCurrentUserToLocalStorage(username, password);
             window.location.href = "../html/index.html";
             return;
         }
-        else {
-            console.dir("Invalid username or password. Please try again.");
-        }
-
     }
-    
+
+    alert("Invalid username or password. Please try again.");
 }
 // set the current user in localStorage
 function saveCurrentUserToLocalStorage(username, password) {

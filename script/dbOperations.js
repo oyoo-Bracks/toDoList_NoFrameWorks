@@ -5,6 +5,11 @@ export function saveToDb() {
 }
 
 export function loadDb() {
-    return JSON.parse(localStorage.getItem("users")) || [];
+    try {
+        return JSON.parse(localStorage.getItem("users")) || [];
+    }
+    catch {
+        return [];
+    }
    
 }

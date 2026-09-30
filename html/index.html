@@ -18,13 +18,25 @@
             <div class="input-button-container">
                 <button id="addButton">Add Task</button>
                 <button id="logOutButton">Log Out</button>
-                <button id="checkDbItems">Check All DB Items</button>
             </div>
         </div>
 
         <p>List:</p>
-        <button id="sortButton">Newest to Oldest</button>
-        <button id="filterButton">Filter/All Tasks</button>
+        <div class="sort-filter-container">
+
+            <select id="sortSelect">
+                <option value="newest">Newest to Oldest</option>
+                <option value="oldest">Oldest to Newest</option>
+            </select>
+
+            <select id="filterSelect">
+                <option value="all">All Tasks</option>
+                <option value="complete">Completed Tasks</option>
+                <option value="incomplete">Incomplete Tasks</option>
+            </select>
+
+          
+        </div>
         <ol id="myList"></ol>
     </div>
 

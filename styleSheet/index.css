@@ -8,12 +8,16 @@
     background-color: #f0f0f0;
 }
 
+* {
+    box-sizing: border-box;
+    outline: 1px solid tomato;
+}
 
 
 .input-button-container {
     display: inline-block;
     gap: 10px;
-    margin-top: 10px;
+    
 }
 
 li {

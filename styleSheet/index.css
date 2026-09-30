@@ -2,29 +2,143 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    height: 100vh;
     font-family: Arial, sans-serif;
     background-color: #f0f0f0;
+    gap: 10px;
+    height: 100vh;
+    width: 50%;
+    margin: 0 auto;
 }
 
 * {
     box-sizing: border-box;
-    outline: 1px solid tomato;
+    /* outline: 1px solid tomato; */
+    
 }
-
 
 .input-button-container {
     display: inline-block;
     gap: 10px;
-    
 }
 
 li {
     display: flex;
     justify-content: space-between;
 }
-li div.task-buttons {
+
+div.task-buttons {
     display: flex;
     gap: 10px;
+    height: auto;
+}
+
+.task-item-container {
+    height: auto;
+    width: 500px;
+}
+
+#myList {
+    margin: 0;
+    padding: 0;
+    height: auto;
+
+}
+
+li.incomplete-task,li.completed-task {
+    height: auto;
+    padding: 5px;
+    
+}
+
+p.task-textParagraph {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    width: 100%;
+    justify-items: center;
+    
+}
+
+div.task-text {
+    display: flex;
+    justify-items: center;
+    height: auto;
+    justify-content: center;
+
+}
+
+h1 {
+    text-align: center;
+    margin: 0;
+    padding: 5px;
+}
+
+p#no-tasks {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+    margin-top: 20px;
+}
+
+p.pList {
+    display: block;
+    margin: 0;
+    padding: 0;
+    height: auto;
+   
+}
+
+h2#welcomeMsg {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+    margin:0;
+   
+}
+
+button.delete-button {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
+}
+
+button.edit-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
+}
+button.mark-complete-button {
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
+}
+
+button.mark-incomplete-button {
+    background-color: #f0ad4e;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    height: auto;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 2px 5px;
 }

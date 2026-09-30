@@ -8,13 +8,23 @@
     <div id="formContainerSignUp">
         <h1>Sign Up</h1>
         <form id="signUpForm">
+            <label for="displayName">Display Name:</label>
+            <input type="text" id="displayName" name="displayName" required><br><br>
+
+           
+
             <label for="username">Username:</label>
             <input type="text" id="username" name="username" required><br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br><br>
 
             <label for="password">Password:</label>
             <input type="password" id="password" name="password" required><br><br>
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required><br><br>
             
             <input type="submit" value="Sign Up">
+            <button type="button" id="backToLoginButton">Back to Login</button>
         </form>
     </div>
 

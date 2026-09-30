@@ -1,9 +1,12 @@
 const signUpForm = document.getElementById("signUpForm");
 const users = JSON.parse(localStorage.getItem("users")) || [];
+const backToLoginButton = signUpForm.querySelector("#backToLoginButton");
 
 class User {
-    constructor(username, password) {
+    constructor(displayName, username, email, password) {
+        this.displayName = displayName;
         this.username = username;
+        this.email = email;
         this.password = password;
         this.tasks = [];
     }
@@ -21,11 +24,23 @@ signUpForm.addEventListener("submit", function(event){
     
 });
 
+backToLoginButton.addEventListener("click", function() {
+    window.location.href = "../html/logIn.html";
+});
+
 function saveUser() {
+    const displayName = signUpForm.displayName.value.trim();
     const username = signUpForm.username.value.trim();
+    const email = signUpForm.email.value.trim();
     const password = signUpForm.password.value.trim();
+    const confirmPassword = signUpForm.confirmPassword.value.trim();
     
-    const userData = new User(username, password);
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    const userData = new User(displayName, username, email, password);
     users.push(userData);
     localStorage.setItem("users", JSON.stringify(users));
 

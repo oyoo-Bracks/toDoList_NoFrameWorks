@@ -1,5 +1,5 @@
 import {  addTask } from "./tasksOperations.js";
-import {loadTasksToDisplay} from "./displayer.js";    
+import {loadTasksToDisplay, displayerUser} from "./displayer.js";    
 import { loadDb } from "./dbOperations.js";
 import {taskState} from "./taskState.js";
 
@@ -14,7 +14,7 @@ export let currentUser; //object that holds the current user data
 export let currentUserName; //string that holds the current user name
 export let currentUserTasks; //array that holds the current user tasks from the currentUser Object
 export let localDB; //array that holds all the users from the localStorage  
-
+export let currentUserDisplayName;
 const storedCurrentUser = localStorage.getItem("currentUser");
 if (!storedCurrentUser) {
     window.location.replace("../html/logIn.html");
@@ -27,6 +27,8 @@ function initializeApp() {
     localDB = loadDb();
     setLoggedInUser();
     loadTasksToDisplay();
+    displayerUser();
+    
     console.table("App Initialized. Current User: ", currentUserName);
 
     logOutButton.addEventListener("click", function() {
@@ -66,6 +68,7 @@ function setCurrentUser() {
 function setLoggedInUser() {
     currentUser = setCurrentUser();
     currentUserName = currentUser.username;
+    currentUserDisplayName = currentUser.displayName;
     taskState.currentUserTasks = currentUser.tasks;
     taskState.tasksToDisplay = currentUser.tasks;
 }

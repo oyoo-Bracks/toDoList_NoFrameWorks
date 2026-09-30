@@ -1,6 +1,14 @@
-import {taskContainer} from "./index.js";
+import {taskContainer,currentUserDisplayName} from "./index.js";
 import {editTask, deleteTask, markTaskComplete} from "./tasksOperations.js";
 import {getVisibleTasks, taskState} from "./taskState.js";
+
+const checkMark = "\u2713"; // Unicode check mark character
+const crossMark = "\u2717"; // Unicode cross mark character
+const deleteMark = "\u2715"; // Unicode delete mark character
+
+export function displayerUser(){
+    document.getElementById("welcomeMsg").textContent = `Hello, ${currentUserDisplayName}!`;
+}
 
 function createElement(tag, className, child = null) {
     const element = document.createElement(tag);
@@ -18,6 +26,7 @@ function formatDateTime(temporalDateTime) {
 }
 
 export function taskItemBuilder(task) {
+    const taskStatus = task.status;
     const listElem = document.createElement("li");
 
     const date = formatDateTime(task.dateTime);
@@ -25,9 +34,9 @@ export function taskItemBuilder(task) {
 
     const pTagTask = createElement("p", "task-textParagraph",taskText);
     const taskDiv = createElement("div", "task-text", pTagTask);
-    
+        
     //create and append markCompleteButton 
-    const markCompleteButton = createElement("button", "mark-complete-button", task.status === "complete" ? "Mark Incomplete" : "Mark Complete");
+    const markCompleteButton = createElement("button", taskStatus === "complete" ? "mark-incomplete-button" : "mark-complete-button", task.status === "complete" ? crossMark : checkMark);
     //add event Listener to the markCompleteButton to mark the task as complete or incomplete
     markCompleteButton.addEventListener("click", function() {
         markTaskComplete(task);
@@ -41,7 +50,7 @@ export function taskItemBuilder(task) {
     });
 
     //create and append deleteButton
-    const deleteButton = createElement("button", "delete-button", "Delete");
+    const deleteButton = createElement("button", "delete-button", deleteMark);
     //add event Listener to the deleteButton to delete the task
     deleteButton.addEventListener("click", function() {
         deleteTask(task);

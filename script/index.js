@@ -14,31 +14,43 @@ export let currentUser; //object that holds the current user data
 export let currentUserName; //string that holds the current user name
 export let currentUserTasks; //array that holds the current user tasks from the currentUser Object
 
+const storedCurrentUser = localStorage.getItem("currentUser");
+
+if (!storedCurrentUser) {
+    window.location.replace("../html/logIn.html");
+} else {
+    initializeApp();
+}
+
 //initializing localDb Array, contains the array from the localStorage
-export let localDB = loadDb();
-setLoggedInUser();
-checkDbItems();
-loadTasksToDisplay();
+export let localDB;
 
-
-
-checkAllDbItems.addEventListener("click", function() { 
+function initializeApp() {
+    localDB = loadDb();
+    setLoggedInUser();
     checkDbItems();
-})
+    loadTasksToDisplay();
 
-logOutButton.addEventListener("click", function() {
-    window.location.href = "../html/logIn.html";
-});
 
-addButton.addEventListener("click", function() {
-   addTask();
-})
+    checkAllDbItems.addEventListener("click", function() { 
+        checkDbItems();
+    })
 
-input.addEventListener("keydown", function(event) {
-    if(event.key === "Enter") {
-        addTask();
-    }
-})
+    logOutButton.addEventListener("click", function() {
+        localStorage.removeItem("currentUser");
+        window.location.replace("../html/logIn.html");
+    });
+
+    addButton.addEventListener("click", function() {
+       addTask();
+    })
+
+    input.addEventListener("keydown", function(event) {
+        if(event.key === "Enter") {
+            addTask();
+        }
+    })
+}
 
 function getCurrentUserName() {
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));

@@ -25,7 +25,9 @@ if (!storedCurrentUser) {
 function initializeApp() {
     console.log("Initializing the app...");
     localDB = loadDb();
-    setLoggedInUser();
+    if (!setLoggedInUser()) {
+        return;
+    }
     loadTasksToDisplay();
     displayerUser();
     
@@ -48,14 +50,22 @@ function initializeApp() {
 }
 
 function getCurrentUserName() {
-    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-    const currentUserName = currentUser.username;
-    return currentUserName;
+    try {
+        const storedUser = JSON.parse(localStorage.getItem("currentUser"));
+        return storedUser?.username || null;
+    }
+    catch {
+        return null;
+    }
 }
 
 function setCurrentUser() {
     const users = localDB;
     const currentUserName = getCurrentUserName();
+    if (!currentUserName) {
+        return null;
+    }
+
     for (let user of users) {
         if (user.username === currentUserName) {
             return user;
@@ -67,10 +77,17 @@ function setCurrentUser() {
 
 function setLoggedInUser() {
     currentUser = setCurrentUser();
+    if (!currentUser) {
+        localStorage.removeItem("currentUser");
+        window.location.replace("../html/logIn.html");
+        return false;
+    }
+
     currentUserName = currentUser.username;
     currentUserDisplayName = currentUser.displayName;
     taskState.currentUserTasks = currentUser.tasks;
     taskState.tasksToDisplay = currentUser.tasks;
+    return true;
 }
 
 

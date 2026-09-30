@@ -1,11 +1,26 @@
+:root {
+    --page-bg: #8f909f;
+    --surface: #ebe9e5;
+    --surface-soft: #f4f1ec;
+    --text: #293241;
+    --muted: #68717d;
+    --border: #c4c6c8;
+    --sage: #718b78;
+    --slate-blue: #718da5;
+    --rose: #ad747d;
+    --ochre: #a88b61;
+    --scroll-thumb: #697887;
+    --scroll-track: #d8d9d7;
+}
+
 #mainContainer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background-color: var(--surface);
     height: auto;
-    width: 80vh;
+    width: min(700px, calc(100% - 20px));
     margin: 20px auto 0 auto;
     padding: 20px;
     border-radius: 5px;
@@ -14,17 +29,24 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #a9a5b1;
+    background-color: var(--page-bg);
+    font-size: 1rem;
 }
 
 * {
     box-sizing: border-box;
-    /* outline: 1px solid tomato; */
-    
+    /*outline: 1px solid tomato; */
+}
+
+button,
+input,
+select {
+    font: inherit;
 }
 .input-container {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 15px;
@@ -49,8 +71,8 @@ body {
     width: 100%;
     justify-items: center;
     text-align: start;
-    color: #4d4e5e;
-    font-family: Arial, sans-serif;
+    color: var(--muted);
+    font-family: inherit;
     font-style: italic;
 }
 
@@ -77,13 +99,13 @@ div.task-buttons {
     align-items: start;
     scrollbar-gutter: stable;
     scrollbar-width: thin;
-    scrollbar-color: #777 #e0e0e0;
-    border: 1px solid #ccc;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    border: 1px solid var(--border);
     border-radius: 5px;
     padding: 5px;
 }
 
-li.incomplete-task,li.completed-task {
+.task-item-list {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -97,30 +119,40 @@ li.incomplete-task,li.completed-task {
     margin: 0;
     padding: 0;
     height: auto;
-    width: 100%;
-    justify-items: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
     
 }
 
 .task-text {
     display: flex;
-    justify-items: center;
-    height: auto;
-    justify-content: center;
-    gap: 30px;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 10px;
 
+}
+
+.task-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 10px;
 }
 
 h1 {
     text-align: center;
     margin: 0;
     padding: 5px;
+    font-size: 2rem;
 }
 
 p#no-tasks {
     text-align: center;
     font-style: italic;
-    color: #888;
+    color: var(--muted);
     margin-top: 20px;
 }
 
@@ -128,13 +160,14 @@ p#no-tasks {
     text-align: start;
     margin: 0 0 10px 0;
     padding: 5px;
-    color: #1c1d53;
+    color: var(--text);
+    font-size: 1.5rem;
     
 }
 
 #welcomeMsg {
     font-style: italic;
-    color: #888;
+    color: var(--muted);
     margin: 0;
     display: inline-block;
     width: 100%;
@@ -152,7 +185,68 @@ p#no-tasks {
 .edit-task-input {
     width: 100%;
     padding: 5px;
-    font-size: 12px;
+    font-size: 0.75rem;
     border-radius: 3px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
+}
+
+.incomplete-task,
+.completed-task {
+    display: flex;
+    align-items: center;
+    background-color: var(--surface-soft);
+    color: var(--text);
+    text-decoration: none;
+    gap: 10px;
+}
+
+
+.complete-checkbox,
+.completed-task-checkbox,
+.incomplete-task-checkbox {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    #mainContainer {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .appTitle {
+        font-size: 1.25rem;
+    }
+
+    .input-container,
+    .sort-filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .input-button-container {
+        justify-content: stretch;
+    }
+
+    .input-button-container button,
+    .sort-filter-container select {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .task-content {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .task-date {
+        width: auto;
+        text-align: left;
+    }
 }

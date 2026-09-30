@@ -1,0 +1,28 @@
+.task-date {
+    margin: 0;
+    width: auto;
+    color: black;
+    font-size: 0.75rem;
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.completed-task .task-date {
+    color: var(--sage);
+}
+
+.completed-task .task-textParagraph {
+    color: var(--sage);
+    text-decoration: line-through;
+}
+
+.incomplete-task .task-date {
+    color: var(--text);
+
+}
+
+.incomplete-task .task-textParagraph {
+    color: var(--text);
+    text-decoration: none;
+}

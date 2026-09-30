@@ -34,11 +34,19 @@ export function taskItemBuilder(task) {
 
     const pTagTask = createElement("p", "task-textParagraph",taskText);
     const taskDiv = createElement("div", "task-text", pTagTask);
-        
+
+    // create a checkbox to mark the task as complete or incomplete
+    const checkBox = document.createElement("input");
+    checkBox.type = "checkbox";
+    checkBox.checked = task.status === "complete";
+    checkBox.className = task.status === "complete" ? "completed-task-checkbox" : "incomplete-task-checkbox";
+    taskDiv.prepend(checkBox);
+
     //create and append markCompleteButton 
-    const markCompleteButton = createElement("button", taskStatus === "complete" ? "mark-incomplete-button" : "mark-complete-button", task.status === "complete" ? crossMark : checkMark);
+    //const markCompleteButton = createElement("button", taskStatus === "complete" ? "mark-incomplete-button" : "mark-complete-button", task.status === "complete" ? crossMark : checkMark);
     //add event Listener to the markCompleteButton to mark the task as complete or incomplete
-    markCompleteButton.addEventListener("click", function() {
+
+    checkBox.addEventListener("click", function() {
         markTaskComplete(task);
     });
 
@@ -68,7 +76,7 @@ export function taskItemBuilder(task) {
     }
 
     const buttonsDiv = createElement("div", "task-buttons");
-    buttonsDiv.append(markCompleteButton, editButton, deleteButton);
+    buttonsDiv.append( editButton, deleteButton);
 
     const taskItemContainer = createElement("div", "task-item-container");
     taskItemContainer.append(listElem);

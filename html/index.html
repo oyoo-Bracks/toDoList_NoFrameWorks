@@ -7,12 +7,15 @@
     <script type="module" src="../script/index.js"></script>
     <script type="module" src="../script/filter_sort.js"></script>
     <link rel="stylesheet" href="../styleSheet/index.css">
+    <link rel="stylesheet" href="../styleSheet/buttons.css">
     
 </head>
 <body>
     <div id="mainContainer">
-        <h1>My To-do List</h1>
-        <h2 id="welcomeMsg">Hello, </h2>
+
+        <p id="welcomeMsg">Hello, </p>
+        <h2 class="appTitle">My To-do List</h2>
+
         <div class="input-container">
             <input id="inputElement" type="text" placeholder="Enter Task">
             <div class="input-button-container">
@@ -21,7 +24,7 @@
             </div>
         </div>
 
-        <p class="pList">List:</p>
+       
         <div class="sort-filter-container">
 
             <select id="sortSelect">
@@ -37,6 +40,7 @@
 
           
         </div>
+        <h4 class="pList">What to Do:</h4>
         <ol id="myList"></ol>
     </div>
 

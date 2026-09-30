@@ -4,10 +4,17 @@
     align-items: center;
     font-family: Arial, sans-serif;
     background-color: #f0f0f0;
+    height: auto;
+    width: 80vh;
+    margin: 20px auto 0 auto;
+    padding: 20px;
+    border-radius: 5px;
     gap: 10px;
-    height: 100vh;
-    width: 50%;
-    margin: 0 auto;
+}
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #a9a5b1;
 }
 
 * {
@@ -15,15 +22,36 @@
     /* outline: 1px solid tomato; */
     
 }
-
-.input-button-container {
-    display: inline-block;
-    gap: 10px;
+.input-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 0;
+    width: 100%;
 }
 
-li {
+.input-button-container {
     display: flex;
+    flex-direction: row;
+    align-items: center;
     justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+
+}
+
+.pList {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    width: 100%;
+    justify-items: center;
+    text-align: start;
+    color: #4d4e5e;
+    font-family: Arial, sans-serif;
+    font-style: italic;
 }
 
 div.task-buttons {
@@ -34,23 +62,38 @@ div.task-buttons {
 
 .task-item-container {
     height: auto;
-    width: 500px;
+    width: 100%;
 }
 
 #myList {
+    display: flex;
+    flex-direction: column;
     margin: 0;
     padding: 0;
-    height: auto;
-
+    max-height: 50vh;
+    overflow-y: auto;
+    width: 100%;
+    justify-items: center;
+    align-items: start;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #777 #e0e0e0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px;
 }
 
 li.incomplete-task,li.completed-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     height: auto;
     padding: 5px;
-    
+    width: 100%;
+    gap: 10px;
 }
 
-p.task-textParagraph {
+.task-textParagraph {
     margin: 0;
     padding: 0;
     height: auto;
@@ -59,11 +102,12 @@ p.task-textParagraph {
     
 }
 
-div.task-text {
+.task-text {
     display: flex;
     justify-items: center;
     height: auto;
     justify-content: center;
+    gap: 30px;
 
 }
 
@@ -80,65 +124,35 @@ p#no-tasks {
     margin-top: 20px;
 }
 
-p.pList {
-    display: block;
-    margin: 0;
-    padding: 0;
-    height: auto;
-   
+.appTitle {
+    text-align: start;
+    margin: 0 0 10px 0;
+    padding: 5px;
+    color: #1c1d53;
+    
 }
 
-h2#welcomeMsg {
-    text-align: center;
+#welcomeMsg {
     font-style: italic;
     color: #888;
-    margin:0;
+    margin: 0;
+    display: inline-block;
+    width: 100%;
    
 }
 
-button.delete-button {
-    background-color: #ff4d4d;
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    cursor: pointer;
-    height: auto;
-    font-size: 12px;
-    border-radius: 3px;
-    padding: 2px 5px;
+.sort-filter-container {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    justify-content: start;
+    margin: 0 0 10px 0;
 }
 
-button.edit-button {
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    cursor: pointer;
-    height: auto;
+.edit-task-input {
+    width: 100%;
+    padding: 5px;
     font-size: 12px;
     border-radius: 3px;
-    padding: 2px 5px;
-}
-button.mark-complete-button {
-    background-color: #008CBA;
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    cursor: pointer;
-    height: auto;
-    font-size: 12px;
-    border-radius: 3px;
-    padding: 2px 5px;
-}
-
-button.mark-incomplete-button {
-    background-color: #f0ad4e;
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    cursor: pointer;
-    height: auto;
-    font-size: 12px;
-    border-radius: 3px;
-    padding: 2px 5px;
+    border: 1px solid #ccc;
 }

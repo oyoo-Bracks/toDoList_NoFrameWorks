@@ -26,6 +26,8 @@
     padding: 20px;
     border-radius: 5px;
     gap: 10px;
+    transition: height 0.3s ease;
+
 }
 body {
     margin: 0;
@@ -106,6 +108,7 @@ div.task-buttons {
     border: 1px solid var(--border);
     border-radius: 5px;
     padding: 5px;
+    transition: max-height 0.3s ease, height 0.3s ease;
 }
 
 .task-item-list {
@@ -172,9 +175,26 @@ p#no-tasks {
     font-style: italic;
     color: var(--muted);
     margin: 0;
-    display: inline-block;
-    width: 100%;
+    display: inline;
+    width: auto;
+    align-self: flex-start;
    
+}
+
+#clock {
+    font-style: italic;
+    color: var(--muted);
+    margin: 0;
+    display: inline;
+    width: auto;
+    align-self: flex-end;
+}   
+
+.welcome-time {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 10px;
 }
 
 .sort-filter-container {
@@ -293,6 +313,13 @@ p#no-tasks {
     margin: 0;
     cursor: pointer;
 }
+
+.task-item-container.removing {
+    opacity: 0;
+    transform: translateX(20px);
+    max-height: 0;
+}
+
 
 @media (max-width: 600px) {
     #mainContainer {

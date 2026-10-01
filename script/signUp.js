@@ -42,6 +42,8 @@ function saveUser() {
     const email = signUpForm.email.value.trim();
     const password = signUpForm.password.value.trim();
     const confirmPassword = signUpForm.confirmPassword.value.trim();
+   
+
     
     if (password !== confirmPassword) {
         alert("Passwords do not match!");

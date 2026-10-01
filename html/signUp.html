@@ -9,20 +9,28 @@
     <div id="formContainerSignUp" class="auth-card">
         <h1>Sign Up</h1>
         <form id="signUpForm">
-            <label for="displayName">Display Name:</label>
-            <input type="text" id="displayName" name="displayName" required><br><br>
 
-           
+            <label for="displayName">Display Name:</label>
+            <input type="text" id="displayName" name="displayName" required>
 
             <label for="username">Username:</label>
-            <input type="text" id="username" name="username" required><br><br>
+            <input type="text" id="username" name="username" 
+                pattern="^[a-zA-Z0-9_]{3,20}$" 
+                title="Username must be 3-20 characters long and contain only letters, numbers, and underscores." 
+                required>
+
             <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required><br><br>
+            <input type="email" id="email" name="email" required>
 
             <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required><br><br>
+            <input type="password" id="password" name="password" 
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                title="Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number, 
+                and one special character."
+                required>
+
             <label for="confirmPassword">Confirm Password:</label>
-            <input type="password" id="confirmPassword" name="confirmPassword" required><br><br>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
             
             <input type="submit" value="Sign Up">
             <button type="button" id="backToLoginButton">Back to Login</button>

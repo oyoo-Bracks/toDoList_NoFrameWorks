@@ -1,5 +1,6 @@
 :root {
-    --page-bg: #8f909f;
+    --page-bg: #a2a3b1;
+    --page-bg-image: url("../assets/bg-image.png");
     --surface: #ebe9e5;
     --surface-soft: #f4f1ec;
     --text: #293241;
@@ -21,7 +22,7 @@
     background-color: var(--surface);
     height: auto;
     width: min(700px, calc(100% - 20px));
-    margin: 20px auto 0 auto;
+    margin: 40px auto 0 auto;
     padding: 20px;
     border-radius: 5px;
     gap: 10px;
@@ -31,6 +32,8 @@ body {
     padding: 0;
     background-color: var(--page-bg);
     font-size: 1rem;
+
+    
 }
 
 * {
@@ -178,8 +181,88 @@ p#no-tasks {
     display: flex;
     width: 100%;
     gap: 10px;
-    justify-content: start;
+    justify-content: flex-start;
     margin: 0 0 10px 0;
+}
+
+.custom-select {
+    position: relative;
+    min-width: 10rem;
+}
+
+.select-trigger {
+    position: relative;
+    width: 100%;
+    padding: 0.45rem 2rem 0.45rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text);
+    background-color: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.select-trigger::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0.85rem;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--text);
+    border-bottom: 2px solid var(--text);
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+}
+
+.select-trigger:hover,
+.custom-select.is-open .select-trigger {
+    background-color: var(--surface);
+    border-color: var(--slate-blue);
+}
+
+.select-trigger:focus-visible {
+    outline: 2px solid var(--slate-blue);
+    outline-offset: 2px;
+}
+
+.select-options {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    right: 0;
+    left: 0;
+    display: none;
+    padding: 4px;
+    background-color: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    box-shadow: 0 4px 10px rgb(41 50 65 / 18%);
+}
+
+.custom-select.is-open .select-options {
+    display: grid;
+    gap: 2px;
+}
+
+.select-option {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    color: var(--text);
+    background-color: transparent;
+    border: 0;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    text-align: left;
+}
+
+.select-option:hover,
+.select-option:focus-visible {
+    background-color: var(--surface);
+    outline: none;
 }
 
 .edit-task-input {
@@ -235,7 +318,7 @@ p#no-tasks {
     }
 
     .input-button-container button,
-    .sort-filter-container select {
+    .custom-select {
         flex: 1 1 auto;
         min-width: 0;
     }

@@ -28,17 +28,26 @@
 
        
         <div class="sort-filter-container">
+            <div class="custom-select" data-select="sort">
+                <button type="button" class="select-trigger" aria-haspopup="true" aria-expanded="false">
+                    Newest to Oldest
+                </button>
+                <div class="select-options" role="menu">
+                    <button type="button" class="select-option" data-value="newest" role="menuitem">Newest to Oldest</button>
+                    <button type="button" class="select-option" data-value="oldest" role="menuitem">Oldest to Newest</button>
+                </div>
+            </div>
 
-            <select id="sortSelect">
-                <option value="newest">Newest to Oldest</option>
-                <option value="oldest">Oldest to Newest</option>
-            </select>
-
-            <select id="filterSelect">
-                <option value="all">All Tasks</option>
-                <option value="complete">Completed Tasks</option>
-                <option value="incomplete">Incomplete Tasks</option>
-            </select>
+            <div class="custom-select" data-select="filter">
+                <button type="button" class="select-trigger" aria-haspopup="true" aria-expanded="false">
+                    All Tasks
+                </button>
+                <div class="select-options" role="menu">
+                    <button type="button" class="select-option" data-value="all" role="menuitem">All Tasks</button>
+                    <button type="button" class="select-option" data-value="complete" role="menuitem">Completed Tasks</button>
+                    <button type="button" class="select-option" data-value="incomplete" role="menuitem">Incomplete Tasks</button>
+                </div>
+            </div>
 
           
         </div>

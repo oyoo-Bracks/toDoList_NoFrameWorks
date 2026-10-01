@@ -85,36 +85,6 @@ input#inputElement {
 
 
 
-select#filterSelect, select#sortSelect {
-    min-width: 10rem;
-    padding: 0.45rem 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--text);
-    background-color: var(--surface-soft);
-    border: 1px solid var(--border);
-    border-radius: 0.4rem;
-    cursor: pointer;
-    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
-}
-
-select#filterSelect:hover, select#sortSelect:hover {
-    background-color: var(--surface);
-    border-color: var(--slate-blue);
-}
-
-select#filterSelect:focus-visible, select#sortSelect:focus-visible {
-    outline: 2px solid var(--slate-blue);
-    outline-offset: 2px;
-    border-color: var(--slate-blue);
-    box-shadow: 0 0 0 3px rgb(113 141 165 / 20%);
-}
-
-select#filterSelect option, select#sortSelect option {
-    color: var(--text);
-    background-color: var(--surface-soft);
-}
-
 .edit-task-div {
     display: flex;
     gap: 5px;
@@ -133,3 +103,5 @@ select#filterSelect option, select#sortSelect option {
     border-radius: 3px;
     padding: 2px 5px;
 }
+
+

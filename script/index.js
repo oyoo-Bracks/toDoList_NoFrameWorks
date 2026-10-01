@@ -10,12 +10,18 @@ export const taskContainer = document.getElementById("myList");
 export const logOutButton = document.getElementById("logOutButton");
 export const checkAllDbItems = document.getElementById("checkDbItems");
 
+const clock = document.getElementById("clock");
+
 export let currentUser; //object that holds the current user data
 export let currentUserName; //string that holds the current user name
 export let currentUserTasks; //array that holds the current user tasks from the currentUser Object
 export let localDB; //array that holds all the users from the localStorage  
 export let currentUserDisplayName;
 const storedCurrentUser = localStorage.getItem("currentUser");
+
+updateClock();
+setInterval(updateClock, 1000);
+
 if (!storedCurrentUser) {
     window.location.replace("../html/logIn.html");
 } else {
@@ -90,4 +96,16 @@ function setLoggedInUser() {
     return true;
 }
 
+
+
+
+function updateClock() {
+    const currentTime = new Date();
+
+    clock.textContent = currentTime.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+}
 

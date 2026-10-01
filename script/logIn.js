@@ -1,3 +1,5 @@
+import {showNotification} from "./notifications.js";
+
 const logInForm = document.getElementById("logInForm");
 
 logInForm.addEventListener("submit", function(event){
@@ -32,7 +34,7 @@ function loginUser() {
         }
     }
 
-    alert("Invalid username or password. Please try again.");
+    showNotification("Invalid username or password. Please try again.", "error");
 }
 // set the current user in localStorage
 function saveCurrentUserToLocalStorage(username, password) {

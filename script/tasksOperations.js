@@ -2,6 +2,7 @@ import {taskContainer, input,} from "./index.js";
 import {displayTasks} from "./displayer.js";
 import {saveToDb} from "./dbOperations.js";
 import {taskState} from "./taskState.js";
+import {showNotification} from "./notifications.js";
 class Task {
     constructor(task) {
         this.task = task;
@@ -21,7 +22,7 @@ export function addTask() {
         displayTasks();
     }
     else {
-        alert("Please enter a task before adding.");
+        showNotification("Please enter a task before adding.", "error");
     }
 }
 

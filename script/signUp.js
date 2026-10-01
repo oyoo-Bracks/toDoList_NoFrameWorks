@@ -1,3 +1,5 @@
+import {showNotification} from "./notifications.js";
+
 const signUpForm = document.getElementById("signUpForm");
 let users;
 const backToLoginButton = signUpForm.querySelector("#backToLoginButton");
@@ -27,7 +29,9 @@ class User {
 signUpForm.addEventListener("submit", function(event){
     event.preventDefault();
     if (saveUser()) {
-        window.location.href = "../html/index.html";
+        window.setTimeout(() => {
+            window.location.href = "../html/index.html";
+        }, 1200);
     }
     
 });
@@ -46,7 +50,7 @@ function saveUser() {
 
     
     if (password !== confirmPassword) {
-        alert("Passwords do not match!");
+        showNotification("Passwords do not match!", "error");
         return false;
     }
 
@@ -58,7 +62,7 @@ function saveUser() {
     );
 
     if (usernameExists || emailExists) {
-        alert("That username or email is already registered.");
+        showNotification("That username or email is already registered.", "error");
         return false;
     }
 
@@ -69,7 +73,7 @@ function saveUser() {
     //setting the current user in localStorage
     localStorage.setItem("currentUser", JSON.stringify({ username: username, password: password }));
 
-    alert("User registered successfully!");
+    showNotification("User registered successfully!", "success");
     return true;
 }
 

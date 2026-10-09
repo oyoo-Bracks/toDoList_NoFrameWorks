@@ -1,0 +1,62 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <script type="module" src="./script/index.js"></script>
+    <script type="module" src="./script/filter_sort.js"></script>
+    <link rel="stylesheet" href="./styleSheet/index.css">
+    <link rel="stylesheet" href="./styleSheet/buttons.css">
+    <link rel="stylesheet" href="./styleSheet/taskStyling.css">
+    <link rel="stylesheet" href="./styleSheet/notifications.css">
+
+    
+</head>
+<body>
+    <div id="mainContainer">
+        <div class="welcome-time">
+            <span id="welcomeMsg">Hello, </span>
+            <span id="clock">Time</span>
+        </div>
+        <h2 class="appTitle">My To-do List</h2>
+
+        <div class="input-container">
+            <input id="inputElement" type="text" placeholder="Enter Task">
+            <div class="input-button-container">
+                <button id="addButton">Add Task</button>
+                <button id="logOutButton">Log Out</button>
+            </div>
+        </div>
+
+       
+        <div class="sort-filter-container">
+            <div class="custom-select" data-select="sort">
+                <button type="button" class="select-trigger" aria-haspopup="true" aria-expanded="false">
+                    Newest to Oldest
+                </button>
+                <div class="select-options" role="menu">
+                    <button type="button" class="select-option" data-value="newest" role="menuitem">Newest to Oldest</button>
+                    <button type="button" class="select-option" data-value="oldest" role="menuitem">Oldest to Newest</button>
+                </div>
+            </div>
+
+            <div class="custom-select" data-select="filter">
+                <button type="button" class="select-trigger" aria-haspopup="true" aria-expanded="false">
+                    All Tasks
+                </button>
+                <div class="select-options" role="menu">
+                    <button type="button" class="select-option" data-value="all" role="menuitem">All Tasks</button>
+                    <button type="button" class="select-option" data-value="complete" role="menuitem">Completed Tasks</button>
+                    <button type="button" class="select-option" data-value="incomplete" role="menuitem">Incomplete Tasks</button>
+                </div>
+            </div>
+
+          
+        </div>
+        <h4 class="pList">What to Do:</h4>
+        <ol id="myList"></ol>
+    </div>
+
+</body>
+</html> 

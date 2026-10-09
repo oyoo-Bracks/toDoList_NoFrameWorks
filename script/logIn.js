@@ -29,7 +29,7 @@ function loginUser() {
         if (user.username === username && user.password === password) {
             //success login 
             saveCurrentUserToLocalStorage(username, password);
-            window.location.href = "../html/index.html";
+            window.location.href = "../index.html";
             return;
         }
     }

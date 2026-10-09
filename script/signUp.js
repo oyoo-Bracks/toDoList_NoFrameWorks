@@ -30,7 +30,7 @@ signUpForm.addEventListener("submit", function(event){
     event.preventDefault();
     if (saveUser()) {
         window.setTimeout(() => {
-            window.location.href = "../html/index.html";
+            window.location.href = "../index.html";
         }, 1200);
     }
     

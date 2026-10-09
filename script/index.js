@@ -23,7 +23,7 @@ updateClock();
 setInterval(updateClock, 1000);
 
 if (!storedCurrentUser) {
-    window.location.replace("../html/logIn.html");
+    window.location.replace("./html/logIn.html");
 } else {
     initializeApp();
 }
@@ -41,7 +41,7 @@ function initializeApp() {
 
     logOutButton.addEventListener("click", function() {
         localStorage.removeItem("currentUser");
-        window.location.replace("../html/logIn.html");
+        window.location.replace("./html/logIn.html");
     });
 
     addButton.addEventListener("click", function() {
@@ -85,7 +85,7 @@ function setLoggedInUser() {
     currentUser = setCurrentUser();
     if (!currentUser) {
         localStorage.removeItem("currentUser");
-        window.location.replace("../html/logIn.html");
+        window.location.replace("./html/logIn.html");
         return false;
     }
 

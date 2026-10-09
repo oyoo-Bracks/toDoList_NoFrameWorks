@@ -10,6 +10,7 @@
 
 .completed-task .task-date {
     color: var(--sage);
+    
 }
 
 .completed-task .task-textParagraph {
